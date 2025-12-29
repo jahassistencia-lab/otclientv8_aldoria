@@ -1,0 +1,15 @@
+Module
+  name: launcher_interface
+  description: Launcher integration stub
+  author: Stub
+  website: 
+  autoload: true
+
+@onLoad:
+  if g_resources.fileExists('/modules/launcher_interface/launcher.lua') then
+    dofile('/modules/launcher_interface/launcher.lua')
+  elseif g_resources.fileExists('/launcher_interface/launcher.lua') then
+    dofile('/launcher_interface/launcher.lua')
+  else
+    g_logger.error("launcher_interface: launcher.lua not found in /modules or root.")
+  end
